@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secret Love</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  text-align: center;
+  background: linear-gradient(135deg, #ffc0cb, #ff9eb5);
+  overflow: hidden;
+}
+
+/* شاشة الباسورد */
+#login {
+  margin-top: 150px;
+}
+
+input {
+  padding: 10px;
+  border-radius: 20px;
+  border: none;
+  text-align: center;
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 20px;
+  background: hotpink;
+  color: white;
+  cursor: pointer;
+}
+
+/* المحتوى */
+#content {
+  display: none;
+  padding: 20px;
+}
+
+/* النص */
+#text {
+  font-size: 22px;
+  line-height: 1.8;
+  color: #ff1493;
+  padding: 15px;
+}
+
+/* الصورة */
+img {
+  width: 250px;
+  border-radius: 20px;
+  margin-top: 20px;
+}
+
+/* القلوب */
+.heart {
+  position: absolute;
+  color: red;
+  animation: float 5s linear infinite;
+}
+
+@keyframes float {
+  from {
+    transform: translateY(100vh);
+  }
+  to {
+    transform: translateY(-10vh);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- شاشة الباسورد -->
+<div id="login">
+  <h2>Happy Birthday ya Manon 🎉💖</h2> 
+  <input type="اكتبي الباسورد يا حتّة 💖✨" id="pass" placeholder="اكتبي الباسورد يا حتّة 💖✨">
+  <br><br>
+  <button onclick="checkPass()">Open</button>
+</div>
+
+<!-- المحتوى -->
+<div id="content">
+  <h2 id="text"></h2>
+
+  <!-- ✨ حط صورتك هنا -->
+  <img src="photo/IMG_20260328_125938_049.webp">
+
+  <!-- ✨ حط الصوت هنا -->
+  <audio id="music" src="soind/_حالة_واتس _حبيبي _حالة_حب _رومنسي _fyp 🥹❤️(MP3).mp3"></audio>
+</div>
+
+<script>
+
+// ✨ غير الباسورد
+let correctPass = "3535";
+
+// ✨ اكتب النص الكبير هنا براحتك
+let message = `"كل سنة وانتي طيبة يا أغلى حد في حياتي كلها،
+انتي أمي وأختي وصحبي وكل حاجة ليا، وانتي عارفة أنا بحبك قد إيه ❤️
+ولو سألوني نفسك في إيه، أقولهم إني أكمل حياتي كلها معاكي ونتجوز ونخلف 3 أولاد.
+كل سنة وانتي مجناني ومطلعة عين امي  معاكي 😂 بس بصراحة يا منة انتي مجنونة، بس عادي يا عم على قلبي زي العسل.
+وأنا عارف إني بزعلِك كتير وبعصبِك أكتر، وخلقي بيبقى ضيق ساعات، بس والله بحبكك.
+كل سنة وانتي طيبة يا روح قلبي، وعقبال مليون سنة في صحة وسعادة،
+وإن شاء الله تكون سنة فل  علينا سوا يا قلبي ❤️`;
+
+
+
+// التحقق من الباسورد
+function checkPass() {
+  let pass = document.getElementById("pass").value;
+
+  if(pass === correctPass) {
+    document.getElementById("login").style.display = "none";
+    document.getElementById("content").style.display = "block";
+
+    startHearts();
+    typeText();
+
+    document.getElementById("music").play();
+  } else {
+    alert("الباسورد غلط 😒");
+  }
+}
+
+// القلوب
+function startHearts() {
+  setInterval(() => {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 20 + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 5000);
+
+  }, 300);
+}
+
+// الكتابة واحدة واحدة مع سطور
+function typeText() {
+  let i = 0;
+  let speed = 50;
+  let text = document.getElementById("text");
+
+  function typing() {
+    if(i < message.length) {
+      let char = message.charAt(i);
+
+      if(char === "\n") {
+        text.innerHTML += "<br>";
+      } else {
+        text.innerHTML += char;
+      }
+
+      i++;
+      setTimeout(typing, speed);
+    }
+  }
+
+  typing();
+}
+
+</script>
+
+</body>
+</html>
